@@ -1,0 +1,28 @@
+name: Build Windows App
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    # 1. Use Windows so build.bat and MinHook can compile
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # 2. Run your batch file to compile launch.c / patch.c
+      - name: Run build script
+        run: .\build.bat
+
+      # 3. Upload the compiled output so you can download it from GitHub
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            *.exe
+            *.dll
